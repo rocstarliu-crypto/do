@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1.0",
+  "project": {
+    "name": "聚合氯化铝（盐酸—氢氧化铝法）示例",
+    "annualBatches": 330,
+    "annualHours": 2640,
+    "productTarget": 20000,
+    "elements": ["Al", "Cl", "Ca", "Mg"],
+    "basis": "t/a",
+    "note": "依据原 Excel 重建投料和基础反应；盐基度、PAC 分子形态、原料损失及滤渣含铝须复核。聚合氯化铝暂按氯化铝当量列示。此文件是演示项目，不是经确认的工艺设计。"
+  },
+  "species": {
+    "AlOH3": { "name": "氢氧化铝", "formula": "Al(OH)3", "molarMass": 78 },
+    "HCl": { "name": "氯化氢", "formula": "HCl", "molarMass": 36.5 },
+    "AlCl3": { "name": "氯化铝当量", "formula": "AlCl3", "molarMass": 133.5 },
+    "H2O": { "name": "水", "formula": "H2O", "molarMass": 18 },
+    "Al2O3": { "name": "氧化铝", "formula": "Al2O3", "molarMass": 102 },
+    "CaO": { "name": "氧化钙", "formula": "CaO", "molarMass": 56 },
+    "MgO": { "name": "氧化镁", "formula": "MgO", "molarMass": 40 },
+    "CaCl2": { "name": "氯化钙", "formula": "CaCl2", "molarMass": 111 },
+    "MgCl2": { "name": "氯化镁", "formula": "MgCl2", "molarMass": 95 },
+    "INSOL": { "name": "未定成分不溶物", "formula": "", "molarMass": 1, "elementsKnown": false }
+  },
+  "feeds": [
+    {
+      "id": "F01", "name": "氢铝粉", "stageId": "S1", "mass": 1400.7003501750876,
+      "composition": { "AlOH3": 0.99, "H2O": 0.01 }, "phase": "固相",
+      "lossRatio": 0.0005, "lossPhase": "气相/颗粒物", "source": "Excel B18:B21、M1"
+    },
+    {
+      "id": "F02", "name": "31%盐酸", "stageId": "S1", "mass": 16767.39811521032,
+      "composition": { "HCl": 0.31, "H2O": 0.69 }, "phase": "液相",
+      "lossRatio": 0.0001, "lossPhase": "待核实气液组成", "source": "Excel C27:F31；损失基准按整股原液演示"
+    },
+    {
+      "id": "F03", "name": "新鲜水", "stageId": "S1", "mass": 217.49,
+      "composition": { "H2O": 1 }, "phase": "液相", "lossRatio": 0, "source": "Excel C36；原值为调节值"
+    },
+    {
+      "id": "F04", "name": "铝酸钙粉", "stageId": "S2", "mass": 2001.000500250125,
+      "composition": { "Al2O3": 0.55, "CaO": 0.30, "MgO": 0.03, "INSOL": 0.12 },
+      "phase": "固相", "lossRatio": 0.0005, "lossPhase": "气相/颗粒物",
+      "source": "Excel B25:B26、T44:T47；将原表取整的组分按毛投料比例扩展"
+    }
+  ],
+  "stages": [
+    {
+      "id": "S1", "name": "酸溶反应", "type": "反应",
+      "description": "氢铝粉与盐酸反应。原料带水随液相进入釜内；按原料均匀组成拆分投料损失。",
+      "reactions": [
+        { "id": "R01", "name": "氢氧化铝酸溶", "role": "主反应", "equation": "AlOH3 + 3 HCl -> AlCl3 + 3 H2O", "pivot": "AlOH3", "conversion": 1 }
+      ],
+      "routes": []
+    },
+    {
+      "id": "S2", "name": "调聚与氧化物反应", "type": "反应",
+      "description": "依序核算氧化铝、氧化钙、氧化镁与剩余 HCl；聚合度及盐基度尚无可信反应参数，暂按氯化铝当量表达。",
+      "reactions": [
+        { "id": "R02", "name": "氧化铝酸溶", "role": "主反应", "equation": "Al2O3 + 6 HCl -> 2 AlCl3 + 3 H2O", "pivot": "Al2O3", "conversion": 1 },
+        { "id": "R03", "name": "氧化钙反应", "role": "辅反应", "equation": "CaO + 2 HCl -> CaCl2 + H2O", "pivot": "CaO", "conversion": 1 },
+        { "id": "R04", "name": "氧化镁反应", "role": "辅反应", "equation": "MgO + 2 HCl -> MgCl2 + H2O", "pivot": "MgO", "conversion": 1 }
+      ],
+      "routes": []
+    },
+    {
+      "id": "S3", "name": "过滤与产品", "type": "过滤",
+      "description": "不溶物及未反应固相按固含率分配至滤渣，水随滤渣夹带；产品不溶物按原计算表的可溶部分×0.05%演示。G8-2另报的 HCl 0.007 t/a 未有上游流股，不参与自动扣减。",
+      "reactions": [], "routes": [],
+      "filter": { "dryFraction": 0.6, "productInsolubleRatio": 0.0005, "solidSpecies": ["INSOL", "MgO", "Al2O3", "CaO"], "cakeName": "S滤渣" },
+      "productName": "聚合氯化铝产品（氯化铝当量）", "productPhase": "液相"
+    }
+  ],
+  "legacy": {
+    "sourceFiles": ["0300聚合氯化铝过程数据.xlsx", "物料平衡输出结果.docx"],
+    "excelOriginalIncoming": 20386.588965635532,
+    "excelOriginalReportOutgoing": 20386.597850425213,
+    "wordAlInput": 1067.51,
+    "wordAlShownOutgoing": 1080.13,
+    "wordDustTotal": 1.7,
+    "wordDustAl": 17.09,
+    "wordGasDiagram": 2.02,
+    "wordGasTable": 3.38,
+    "unallocatedFilterHCl": 0.007,
+    "note": "历史数值仅用于差异提示，计算内核不把错误值强行带入新成果。"
+  }
+}
