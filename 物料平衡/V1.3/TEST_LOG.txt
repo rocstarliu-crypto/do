@@ -1,0 +1,19 @@
+PASS PAC original 20386.59 t/a and balanced
+PASS organic loop retained, no yield byproduct
+PASS 100 t, 90% conversion, 60/40 selection
+PASS shared acid shortage scaled equally and order independent
+PASS auto stoich gross-feed emission inverse with 31% HCl
+PASS auto stoich subtracts upstream carry-in
+PASS auto stoich upstream key only
+PASS molar feed mode remains
+PASS separate gas stage same name, merge preserves totals
+PASS 8 unit types, added outlet and original default rule
+PASS custom category independent and no cross-device leak
+PASS mass discrepancy rule retains V1.2 correction
+PASS invalid 110% component is flagged err
+PASS all 2×(result tabs, process tabs and substance pages) render
+PASS workspace copy and switching isolation; 71 initial library entries
+PASS phase init preserves existing outlets; shared edits through actual change handler
+PASS bulk split, custom outlet, original split remains and reset
+PASS target trial and no-write global scaling comparison
+TOTAL 18 PASS, 0 FAIL
